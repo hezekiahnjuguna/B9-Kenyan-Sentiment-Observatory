@@ -1,0 +1,248 @@
+
+{
+  "rules": [
+    {
+      "id": "R01",
+      "aspect": "bundles",
+      "sentiment": "negative",
+      "minCount": 1,
+      "action": "Investigate bundle depletion complaints",
+      "alert": "BUNDLE_DISSATISFACTION",
+      "cf": 0.90
+    },
+    {
+      "id": "R02",
+      "aspect": "bundles",
+      "sentiment": "negative",
+      "minCount": 3,
+      "action": "Review bundle pricing and validity",
+      "alert": "BUNDLE_CHURN_RISK",
+      "cf": 0.92
+    },
+    {
+      "id": "R03",
+      "aspect": "network_speed",
+      "sentiment": "negative",
+      "minCount": 2,
+      "action": "Investigate slow network performance",
+      "alert": "NETWORK_PERFORMANCE",
+      "cf": 0.88
+    },
+    {
+      "id": "R04",
+      "aspect": "network_speed",
+      "sentiment": "negative",
+      "minCount": 5,
+      "action": "Escalate possible network outage",
+      "alert": "NETWORK_OUTAGE",
+      "cf": 0.96
+    },
+    {
+      "id": "R05",
+      "aspect": "network_speed",
+      "sentiment": "positive",
+      "minCount": 3,
+      "action": "Maintain network performance",
+      "alert": "NETWORK_PRAISE",
+      "cf": 0.82
+    },
+    {
+      "id": "R06",
+      "aspect": "transaction_fees",
+      "sentiment": "negative",
+      "minCount": 1,
+      "action": "Review transaction fee complaints",
+      "alert": "FEE_DISSATISFACTION",
+      "cf": 0.86
+    },
+    {
+      "id": "R07",
+      "aspect": "transaction_fees",
+      "sentiment": "positive",
+      "minCount": 2,
+      "action": "Maintain transparent fee communication",
+      "alert": "FEE_SATISFACTION",
+      "cf": 0.78
+    },
+    {
+      "id": "R08",
+      "aspect": "delivery",
+      "sentiment": "negative",
+      "minCount": 1,
+      "action": "Investigate delayed deliveries",
+      "alert": "DELIVERY_ISSUE",
+      "cf": 0.87
+    },
+    {
+      "id": "R09",
+      "aspect": "delivery",
+      "sentiment": "positive",
+      "minCount": 2,
+      "action": "Maintain delivery service levels",
+      "alert": "DELIVERY_PRAISE",
+      "cf": 0.80
+    },
+    {
+      "id": "R10",
+      "aspect": "support",
+      "sentiment": "negative",
+      "minCount": 1,
+      "action": "Escalate customer support complaints",
+      "alert": "SUPPORT_DISSATISFACTION",
+      "cf": 0.88
+    },
+    {
+      "id": "R11",
+      "aspect": "support",
+      "sentiment": "positive",
+      "minCount": 2,
+      "action": "Recognize good customer support",
+      "alert": "SUPPORT_PRAISE",
+      "cf": 0.82
+    },
+    {
+      "id": "R12",
+      "aspect": "app_usability",
+      "sentiment": "negative",
+      "minCount": 1,
+      "action": "Review application usability",
+      "alert": "APP_USABILITY_ISSUE",
+      "cf": 0.80
+    },
+    {
+      "id": "R13",
+      "aspect": "app_usability",
+      "sentiment": "positive",
+      "minCount": 2,
+      "action": "Maintain positive application experience",
+      "alert": "APP_USABILITY_PRAISE",
+      "cf": 0.78
+    },
+    {
+      "id": "R14",
+      "aspect": "coverage",
+      "sentiment": "negative",
+      "minCount": 1,
+      "action": "Identify areas with poor network coverage",
+      "alert": "COVERAGE_GAP",
+      "cf": 0.89
+    },
+    {
+      "id": "R15",
+      "aspect": "coverage",
+      "sentiment": "positive",
+      "minCount": 2,
+      "action": "Maintain network coverage",
+      "alert": "COVERAGE_PRAISE",
+      "cf": 0.79
+    },
+    {
+      "id": "R16",
+      "aspect": "pricing",
+      "sentiment": "negative",
+      "minCount": 1,
+      "action": "Review product affordability",
+      "alert": "PRICE_DISSATISFACTION",
+      "cf": 0.84
+    },
+    {
+      "id": "R17",
+      "aspect": "pricing",
+      "sentiment": "positive",
+      "minCount": 2,
+      "action": "Maintain value for money",
+      "alert": "PRICE_PRAISE",
+      "cf": 0.78
+    },
+    {
+      "id": "R18",
+      "aspect": "product_quality",
+      "sentiment": "negative",
+      "minCount": 1,
+      "action": "Investigate product quality problems",
+      "alert": "QUALITY_COMPLAINT",
+      "cf": 0.88
+    },
+    {
+      "id": "R19",
+      "aspect": "product_quality",
+      "sentiment": "positive",
+      "minCount": 2,
+      "action": "Maintain product quality",
+      "alert": "QUALITY_PRAISE",
+      "cf": 0.80
+    },
+    {
+      "id": "R20",
+      "aspect": "security",
+      "sentiment": "negative",
+      "minCount": 1,
+      "action": "Investigate customer security concerns",
+      "alert": "SECURITY_CONCERN",
+      "cf": 0.91
+    },
+    {
+      "id": "R21",
+      "aspect": "security",
+      "sentiment": "positive",
+      "minCount": 2,
+      "action": "Maintain trusted security practices",
+      "alert": "SECURITY_PRAISE",
+      "cf": 0.80
+    },
+    {
+      "id": "R22",
+      "aspect": "staff",
+      "sentiment": "negative",
+      "minCount": 1,
+      "action": "Investigate negative staff feedback",
+      "alert": "STAFF_COMPLAINT",
+      "cf": 0.83
+    },
+    {
+      "id": "R23",
+      "aspect": "staff",
+      "sentiment": "positive",
+      "minCount": 2,
+      "action": "Recognize positive staff feedback",
+      "alert": "STAFF_PRAISE",
+      "cf": 0.78
+    },
+    {
+      "id": "R24",
+      "aspect": "general",
+      "sentiment": "negative",
+      "minCount": 5,
+      "action": "Escalate brand dissatisfaction",
+      "alert": "BRAND_REPUTATION_RISK",
+      "cf": 0.90
+    },
+    {
+      "id": "R25",
+      "aspect": "general",
+      "sentiment": "positive",
+      "minCount": 5,
+      "action": "Share positive brand feedback",
+      "alert": "BRAND_ADVOCACY",
+      "cf": 0.86
+    },
+    {
+      "id": "R26",
+      "aspect": "bundles",
+      "sentiment": "negative",
+      "minCount": 2,
+      "action": "Consider customer retention offers",
+      "alert": "CHURN_PREVENTION",
+      "cf": 0.91
+    },
+    {
+      "id": "R27",
+      "aspect": "support",
+      "sentiment": "negative",
+      "minCount": 3,
+      "action": "Prioritize customer support improvements",
+      "alert": "SUPPORT_ESCALATION",
+      "cf": 0.93
+    }
+  ]
+}

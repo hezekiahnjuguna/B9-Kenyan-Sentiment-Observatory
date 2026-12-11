@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenyan Consumer Sentiment Observatory</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+</head>
+
+<body>
+
+<header class="main-header">
+    <div class="brand">
+        <div class="kenya-flag">🇰🇪</div>
+        <div>
+            <h1>KENYAN CONSUMER SENTIMENT OBSERVATORY</h1>
+            <p>Multilingual Brand Intelligence & Executive Analytics</p>
+        </div>
+    </div>
+
+    <div class="live-status">
+        <span class="live-dot"></span>
+        <div>
+            <strong>Live Analysis</strong>
+            <small>Real-Time Insights</small>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- REVIEW INPUT -->
+    <section class="input-section">
+        <h2>Batch Customer Review Analysis</h2>
+        <p>Enter multiple customer reviews, one review per line.</p>
+
+        <textarea id="reviewInput" rows="6"
+            placeholder="Internet iko slow sana&#10;M-Pesa charges are too expensive&#10;Customer support was excellent&#10;Network ni mbaya sana"></textarea>
+
+        <button id="analyseBtn">Analyse Review Batch</button>
+        <div id="results">
+            <p>System ready. Waiting for customer reviews.</p>
+        </div>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-grid">
+
+            <!-- 3D OBSERVATORY -->
+            <div class="observatory-card">
+
+                <div class="panel-heading">
+                    <span class="heading-icon">⬡</span>
+                    <div>
+                        <h2>3D Executive Sentiment Observatory</h2>
+                        <p>Real-time visualisation of customer sentiment across business aspects.</p>
+                    </div>
+                </div>
+
+                <div class="observatory-container">
+
+                    <a-scene
+                        id="observatory"
+                        embedded
+                        background="color: #020b20"
+                        vr-mode-ui="enabled: false"
+                        renderer="antialias: true; colorManagement: true"
+                        device-orientation-permission-ui="enabled: false">
+
+                        <a-assets>
+                            <a-mixin
+                                id="glow-material"
+                                material="metalness: 0.55; roughness: 0.18; emissiveIntensity: 0.45">
+                            </a-mixin>
+                        </a-assets>
+
+                        <!-- LIGHTS -->
+                        <a-entity light="type: ambient; intensity: 1.4"></a-entity>
+                        <a-entity light="type: directional; intensity: 1.8"
+                                  position="-3 6 4"></a-entity>
+                        <a-entity light="type: point; intensity: 2; color: #00aaff"
+                                  position="0 3 -5"></a-entity>
+
+                        <!-- ORBITAL PLATFORM -->
+                        <a-cylinder position="0 -1.35 -7"
+                                    radius="4.3" height="0.12"
+                                    color="#071d42"
+                                    material="metalness: 0.8; roughness: 0.25">
+                        </a-cylinder>
+
+                        <a-torus position="0 -1.25 -7"
+                                 radius="3.8" radius-tubular="0.025"
+                                 color="#00c8ff"
+                                 rotation="90 0 0">
+                        </a-torus>
+
+                        <a-torus position="0 -1.18 -7"
+                                 radius="3.1" radius-tubular="0.018"
+                                 color="#168bff"
+                                 rotation="90 0 0">
+                        </a-torus>
+
+                        <a-torus position="0 -1.10 -7"
+                                 radius="2.3" radius-tubular="0.015"
+                                 color="#00eaff"
+                                 rotation="90 0 0">
+                        </a-torus>
+
+                        <!-- ORBITING SPHERES -->
+                        <a-entity id="orbit-group"
+                            position="0 0 -7"
+                            animation="property: rotation; to: 0 360 0; dur: 60000; loop: true; easing: linear">
+
+                            <a-sphere id="network-sphere"
+                                position="-2.3 0 0" radius="0.62"
+                                color="#ff303d"
+                                material="metalness: 0.65; roughness: 0.16; emissive: #5b0008; emissiveIntensity: 0.5">
+                            </a-sphere>
+
+                            <a-sphere id="fees-sphere"
+                                position="0 1.55 0" radius="0.62"
+                                color="#ffd21c"
+                                material="metalness: 0.65; roughness: 0.16; emissive: #594400; emissiveIntensity: 0.5">
+                            </a-sphere>
+
+                            <a-sphere id="delivery-sphere"
+                                position="2.3 0 0" radius="0.62"
+                                color="#00ed79"
+                                material="metalness: 0.65; roughness: 0.16; emissive: #005c2e; emissiveIntensity: 0.5">
+                            </a-sphere>
+
+                            <a-sphere id="support-sphere"
+                                position="0 -1.45 0" radius="0.62"
+                                color="#ed55ff"
+                                material="metalness: 0.65; roughness: 0.16; emissive: #59006a; emissiveIntensity: 0.5">
+                            </a-sphere>
+                        </a-entity>
+
+                        <!-- ASPECT LABELS -->
+                        <a-text value="NETWORK SPEED"
+                            position="-3.2 1.1 -6.8"
+                            color="#ff6873" width="4.5" align="center">
+                        </a-text>
+
+                        <a-text value="TRANSACTION FEES"
+                            position="-1.1 2.45 -6.8"
+                            color="#ffdf50" width="4.5" align="center">
+                        </a-text>
+
+                        <a-text value="DELIVERY"
+                            position="1.5 1.1 -6.8"
+                            color="#48ffab" width="4" align="center">
+                        </a-text>
+
+                        <a-text value="CUSTOMER SUPPORT"
+                            position="-1.5 -2.15 -6.8"
+                            color="#f58aff" width="5" align="center">
+                        </a-text>
+
+                        <!-- CAMERA -->
+                        <a-camera position="0 0 0"
+                                  look-controls="enabled: false"
+                                  wasd-controls="enabled: false">
+                        </a-camera>
+
+                    </a-scene>
+                </div>
+
+                <div class="legend">
+                    <span><i class="dot positive"></i> Positive</span>
+                    <span><i class="dot neutral"></i> Neutral</span>
+                    <span><i class="dot negative"></i> Negative</span>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="sidebar">
+
+                <div class="side-card">
+                    <h2>▥ Token Polarity Breakdown</h2>
+                    <div id="token-polarity-list">
+                        <p class="empty-state">Analyse reviews to see token polarity.</p>
+                    </div>
+                </div>
+
+                <div class="side-card">
+                    <h2>◔ Sentiment Summary</h2>
+
+                    <div class="sentiment-counts">
+                        <div>
+                            <strong id="positive-count" class="green">0</strong>
+                            <span>Positive</span>
+                        </div>
+                        <div>
+                            <strong id="neutral-count" class="yellow">0</strong>
+                            <span>Neutral</span>
+                        </div>
+                        <div>
+                            <strong id="negative-count" class="red">0</strong>
+                            <span>Negative</span>
+                        </div>
+                    </div>
+
+                    <div class="sentiment-bar">
+                        <span id="positive-bar"></span>
+                        <span id="neutral-bar"></span>
+                        <span id="negative-bar"></span>
+                    </div>
+
+                    <div class="percentage-row">
+                        <strong id="positive-percent">0%</strong>
+                        <strong id="neutral-percent">0%</strong>
+                        <strong id="negative-percent">0%</strong>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </section>
+
+    <!-- EXECUTIVE SUMMARY -->
+    <section class="executive-card">
+        <h2>💡 Executive Intelligence Summary</h2>
+
+        <div class="executive-grid">
+
+            <div class="executive-metric">
+                <span class="metric-icon">▤</span>
+                <div>
+                    <p>Total Reviews Analysed</p>
+                    <strong id="total-reviews">0</strong>
+                </div>
+            </div>
+
+            <div class="executive-metric">
+                <span class="metric-icon">↗</span>
+                <div>
+                    <p>Overall Sentiment</p>
+                    <strong id="overall-sentiment">Awaiting data</strong>
+                </div>
+            </div>
+
+            <div class="executive-metric">
+                <span class="metric-icon">⚠</span>
+                <div>
+                    <p>Business Alerts</p>
+                    <strong id="business-alert-count">0</strong>
+                </div>
+            </div>
+
+            <div class="executive-metric priority-actions">
+                <span class="metric-icon">⚙</span>
+                <div>
+                    <p>Priority Actions</p>
+                    <div id="priority-actions">
+                        <span>Analyse reviews to generate recommendations.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="executive-summary"></div>
+    </section>
+
+</main>
+
+<!-- KEEP THESE SCRIPT PATHS MATCHED TO YOUR ACTUAL FILENAMES -->
+<script src="nlp-engine.js"></script>
+<script src="inference-engine.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
